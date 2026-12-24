@@ -3,172 +3,262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YuYu Lin · Bioinformatics and applied machine learning</title>
+<title>YuYu Lin</title>
 <meta name="description" content="YuYu Lin: bioinformatics and applied machine learning. Reproducible genomic workflows, benchmarking against experimental gold standards, and production systems built on language models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
+  /* Layout: a fixed left column (name, nav, contact) and a reading column on the right; stacks on phones. */
   :root {
     color-scheme: light;
-    --bg: #ffffff; --bg-2: #f5f4f0; --ink: #191919; --ink-2: #666666; --line: #e3e1dc;
-    --accent: #257de0; --link: #1b63b8; --mark: #fff3b0;
-    --max: 880px;
+    --paper: #f7f8f9;      /* page */
+    --panel: #ffffff;      /* raised rows */
+    --ink: #14181f;        /* text */
+    --ink-2: #5a6472;      /* secondary text */
+    --rule: #d9dee4;       /* hairlines */
+    --accent: #0f6e73;     /* teal: links, markers */
+    --accent-soft: #d6ecec;/* tint behind the accent */
+    --fill-in: #fff2c2;    /* placeholders to fill */
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { color-scheme: dark; --bg: #191919; --bg-2: #222222; --ink: #efefef; --ink-2: #9c9c9c; --line: #333333; --accent: #338ced; --link: #6fb0f5; --mark: #5a4b00; }
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #121519; --panel: #1a1e24; --ink: #e8ebee; --ink-2: #9aa4ae; --rule: #2b323a;
+      --accent: #5fc3c4; --accent-soft: #163537; --fill-in: #4a3d08;
+    }
   }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #121519; --panel: #1a1e24; --ink: #e8ebee; --ink-2: #9aa4ae; --rule: #2b323a;
+    --accent: #5fc3c4; --accent-soft: #163537; --fill-in: #4a3d08;
+  }
+
   * { box-sizing: border-box; }
   html { font-size: 17px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; }
-  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-  main { max-width: var(--max); margin: 0 auto; padding: 0 20px 80px; }
-  header.hero { padding: 56px 0 8px; }
-  header.hero h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
-  header.hero p.role { font-size: 1.15rem; margin: 0 0 14px; color: var(--ink-2); }
-  header.hero p.lead { font-size: 1.05rem; max-width: 44em; margin: 0 0 16px; }
-  nav.links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.95rem; }
-  mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 3px; }
-  h2 { font-size: 1.35rem; margin: 52px 0 12px; letter-spacing: -0.01em; }
-  h3 { font-size: 1.08rem; margin: 0 0 4px; }
-  section p { max-width: 44em; }
-  .work { display: grid; gap: 14px; }
-  .item { border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
-  .item .what { color: var(--ink-2); font-size: 0.92rem; margin: 0 0 8px; }
-  .item p { margin: 0 0 8px; }
-  .item ul { padding-left: 18px; margin: 0 0 8px; font-size: 0.95rem; }
-  .item li { margin-bottom: 4px; }
-  .item .more { font-size: 0.93rem; margin: 0; }
-  .exp { border-left: 2px solid var(--line); padding-left: 18px; margin: 0 0 22px; }
-  .exp .when { color: var(--ink-2); font-size: 0.9rem; margin: 0; }
-  .exp h3 { margin: 2px 0 6px; }
-  .exp ul { padding-left: 18px; margin: 0; font-size: 0.95rem; }
-  .exp li { margin-bottom: 4px; }
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  .skills div { background: var(--bg-2); border-radius: 8px; padding: 12px 14px; font-size: 0.93rem; }
-  .skills b { display: block; margin-bottom: 4px; }
-  .pub { max-width: 44em; }
-  footer { color: var(--ink-2); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 64px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.55; }
+  a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  a:hover { text-decoration-color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  mark { background: var(--fill-in); color: inherit; padding: 0 4px; border-radius: 3px; font-family: var(--mono); font-size: 0.86em; }
+  h1, h2, h3 { text-wrap: balance; }
+
+  .page { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; gap: 0; padding: 0 20px; }
+  }
+
+  /* Left column */
+  .side { position: sticky; top: 0; align-self: start; padding: 72px 0 48px; min-height: 100vh; display: flex; flex-direction: column; }
+  @media (max-width: 900px) { .side { position: static; min-height: 0; padding: 48px 0 8px; } }
+  .side h1 { font-family: var(--display); font-weight: 600; font-size: 2.6rem; line-height: 1; margin: 0 0 12px; letter-spacing: -0.015em; font-variation-settings: "opsz" 144; }
+  .side .role { margin: 0 0 28px; color: var(--ink-2); font-size: 1rem; line-height: 1.45; max-width: 24em; }
+  .side nav { display: flex; flex-direction: column; gap: 2px; margin-bottom: 36px; }
+  .side nav a { color: var(--ink); text-decoration: none; padding: 6px 0; font-size: 0.95rem; display: flex; gap: 12px; align-items: baseline; }
+  .side nav a::before { content: counter(nav, decimal-leading-zero); counter-increment: nav; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
+  .side nav { counter-reset: nav; }
+  .side nav a:hover { color: var(--accent); }
+  @media (max-width: 900px) { .side nav { flex-direction: row; flex-wrap: wrap; gap: 4px 20px; } }
+  .contact { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 0.92rem; color: var(--ink-2); }
+  .contact a { color: var(--ink); }
+  @media (max-width: 900px) { .contact { margin-top: 0; flex-direction: row; flex-wrap: wrap; gap: 6px 18px; } }
+
+  /* Right column */
+  .content { padding: 72px 0 96px; max-width: 680px; }
+  @media (max-width: 900px) { .content { padding: 24px 0 72px; } }
+  .intro { font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.35; margin: 0 0 8px; letter-spacing: -0.005em; font-variation-settings: "opsz" 40; }
+  @media (max-width: 900px) { .intro { font-size: 1.3rem; } }
+  .intro em { font-style: italic; color: var(--accent); }
+  .where { color: var(--ink-2); font-size: 0.95rem; margin: 0 0 56px; }
+
+  section { margin-top: 64px; }
+  section h2 { font-family: var(--body); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+
+  /* Work entries */
+  .entry { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .entry:last-child { border-bottom: 0; }
+  @media (max-width: 560px) { .entry { grid-template-columns: 1fr; gap: 4px; } }
+  .entry .when { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); padding-top: 5px; line-height: 1.5; }
+  .entry h3 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0 0 6px; font-variation-settings: "opsz" 40; }
+  .entry .meta { margin: 0 0 10px; color: var(--ink-2); font-size: 0.92rem; }
+  .entry p { margin: 0 0 8px; }
+  .entry ul { margin: 0 0 10px; padding-left: 0; list-style: none; }
+  .entry li { position: relative; padding-left: 16px; margin-bottom: 6px; font-size: 0.97rem; }
+  .entry li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .entry .links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.92rem; margin: 0; }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 0.74rem; padding: 2px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: 2px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0; }
+  @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 14px; } }
+  .skills dt { font-weight: 600; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
+  .skills dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 0.95rem; }
+  @media (max-width: 560px) { .skills dt { border-bottom: 0; padding-bottom: 0; } }
+
+  .pub { font-size: 0.97rem; }
+  .pub .title { font-weight: 500; }
+
+  footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 0.88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   @media print {
-    html { font-size: 11pt; }
-    header.hero { padding-top: 0; }
-    .item, .exp { break-inside: avoid; }
-    nav.links a::after { content: " (" attr(href) ")"; color: var(--ink-2); font-size: 0.85em; }
+    html { font-size: 10.5pt; }
+    .page { display: block; max-width: none; padding: 0; }
+    .side { min-height: 0; padding: 0 0 18pt; }
+    .content { padding: 0; max-width: none; }
+    .side nav { display: none; }
+    .entry { break-inside: avoid; }
+    a { color: var(--ink); text-decoration: none; }
+    .links a::after { content: " " attr(href); font-family: var(--mono); font-size: 0.8em; color: var(--ink-2); }
   }
 </style>
 </head>
 <body>
-<main>
-<header class="hero">
+<div class="page">
+
+<aside class="side">
   <h1>YuYu Lin</h1>
-  <p class="role">Bioinformatics · applied machine learning · reproducible scientific computing</p>
-  <p class="lead">I build genomic workflows that can be benchmarked, re-run and handed over, and I apply the same discipline to systems built on language models: every result traceable to the configuration that produced it, every recurring mistake turned into a check.</p>
-  <nav class="links" aria-label="Contact">
-    <a href="https://github.com/ifishlin">GitHub</a>
-    <a href="https://doi.org/10.1093/nar/gkaf970">Nucleic Acids Research 2025</a>
-    <a href="https://ifishlin.github.io/ai-production-line/">AI production line</a>
+  <p class="role">Bioinformatics and applied machine learning. Genomic workflows that can be benchmarked, re-run and handed over.</p>
+  <nav aria-label="Sections">
+    <a href="#work">Selected work</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#publication">Publication</a>
+  </nav>
+  <div class="contact">
+    <a href="https://github.com/ifishlin">github.com/ifishlin</a>
     <mark>[email]</mark>
     <mark>[LinkedIn]</mark>
     <mark>[CV as PDF]</mark>
-  </nav>
-  <p class="lead" style="margin-top:14px;color:var(--ink-2);font-size:0.95rem"><mark>[City, Country]</mark> · <mark>[work authorization, e.g. EU work permit]</mark></p>
-</header>
+  </div>
+</aside>
 
-<section>
-  <h2>Selected work</h2>
-  <div class="work">
+<main class="content">
+  <p class="intro">I build genomic workflows that can be benchmarked against a gold standard and re-run by the next person, and I apply the same discipline to systems built on language models: <em>every result traceable to the configuration that produced it, every recurring mistake turned into a check.</em></p>
+  <p class="where"><mark>[City, Country]</mark> · <mark>[work authorization, e.g. EU work permit]</mark></p>
 
-    <article class="item">
-      <h3>Pipeline Olympics: benchmarking DNA methylation sequencing workflows</h3>
-      <p class="what">First-author paper, <em>Nucleic Acids Research</em> 53(19), 2025 · German Cancer Research Center (DKFZ), Heidelberg</p>
-      <ul>
-        <li>Ten bisulfite sequencing analysis workflows implemented in Common Workflow Language with Docker, so each one runs the same way on any CWL platform.</li>
-        <li>Evaluated across five sequencing protocols against an experimental gold standard, with protocol-specific recommendations and a continuable benchmarking resource.</li>
-        <li>Published analysis code in R: coverage, depth, methylation deviation, differential calls, runtime and memory, and the ranking figures.</li>
-      </ul>
-      <p class="more"><a href="https://doi.org/10.1093/nar/gkaf970">Paper</a> · <a href="https://github.com/ifishlin/Benchmarking_CWL">CWL workflows</a> · <a href="https://github.com/ifishlin/Benchmarking_updated">analysis scripts</a></p>
+  <section id="work">
+    <h2>Selected work</h2>
+
+    <article class="entry">
+      <div class="when">2022–2025<br>Paper</div>
+      <div>
+        <h3>Pipeline Olympics: benchmarking DNA methylation sequencing workflows</h3>
+        <p class="meta">First author, <em>Nucleic Acids Research</em> 53(19), 2025 · German Cancer Research Center (DKFZ), Heidelberg</p>
+        <ul>
+          <li>Ten bisulfite sequencing analysis workflows implemented in Common Workflow Language with Docker, so each one runs the same way on any CWL platform.</li>
+          <li>Evaluated across five sequencing protocols against an experimental gold standard, with protocol-specific recommendations and a continuable benchmarking resource.</li>
+          <li>Published analysis code in R: coverage, depth, methylation deviation, differential calls, runtime and memory, and the ranking figures.</li>
+        </ul>
+        <p class="links"><a href="https://doi.org/10.1093/nar/gkaf970">Paper</a> <a href="https://github.com/ifishlin/Benchmarking_CWL">CWL workflows</a> <a href="https://github.com/ifishlin/Benchmarking_updated">Analysis scripts</a></p>
+      </div>
     </article>
 
-    <article class="item">
-      <h3>SV Annotation Platform: ground truth from expert review</h3>
-      <p class="what">Web application, Python and Flask · 2026 · MIT</p>
-      <ul>
-        <li>Puts a coverage plot and a genome browser in front of an expert for one structural variant in one sample, and records the call the moment it is made.</li>
-        <li>Sampling is designed up front: a uniform layer for honest accuracy estimates, a quota layer for scarce variant types, samples spread across families so relatives do not give near-duplicate answers.</li>
-        <li>Ships with synthetic data and five test suites; the randomness suite found two real sampling bugs.</li>
-      </ul>
-      <p class="more"><a href="https://github.com/ifishlin/sv-annotation-platform">Repository</a></p>
+    <article class="entry">
+      <div class="when">2026<br>Web app</div>
+      <div>
+        <h3>SV Annotation Platform: ground truth from expert review<span class="tag">MIT</span></h3>
+        <p class="meta">Python, Flask, samplot and IGV · built to label structural variants for a genotype classifier</p>
+        <ul>
+          <li>Puts a coverage plot and a genome browser in front of an expert for one variant in one sample, and records the call the moment it is made.</li>
+          <li>Sampling is designed up front: a uniform layer for honest accuracy estimates, a quota layer for scarce variant types, samples spread across families so relatives do not give near-duplicate answers.</li>
+          <li>Ships with synthetic data and five test suites; the randomness suite found two real sampling bugs.</li>
+        </ul>
+        <p class="links"><a href="https://github.com/ifishlin/sv-annotation-platform">Repository</a></p>
+      </div>
     </article>
 
-    <article class="item">
-      <h3>AI production line: three systems built on language models</h3>
-      <p class="what">Case study with runnable extracts · 2026 · Python, Claude Code, Codex, local Qwen models</p>
-      <ul>
-        <li>An animation studio with 25 steps, 64 checkpoints and 7 human stop points; 40,602 attributed action records over 15 episodes.</li>
-        <li>A video pipeline with 26 named gates, each traced to a failure that once shipped, and a ledger that prices every model call.</li>
-        <li>A localization process where translator, reviewer and native-ear editor are separate agents and a delivery gate re-runs every validator: 413 narration lines, 2,157 subtitle cues, 15 of 15 gates on both episodes.</li>
-      </ul>
-      <p class="more"><a href="https://ifishlin.github.io/ai-production-line/">Site</a> · <a href="https://github.com/ifishlin/ai-production-line">Repository</a></p>
+    <article class="entry">
+      <div class="when">2026<br>Case study</div>
+      <div>
+        <h3>AI production line: three systems built on language models</h3>
+        <p class="meta">Python, Claude Code, Codex, local Qwen models · case files, artifacts and runnable extracts</p>
+        <ul>
+          <li>An animation studio with 25 steps, 64 checkpoints and 7 human stop points; 40,602 attributed action records over 15 episodes.</li>
+          <li>A video pipeline with 26 named gates, each traced to a failure that once shipped, and a ledger that prices every model call.</li>
+          <li>A localization process where translator, reviewer and native-ear editor are separate agents and a delivery gate re-runs every validator: 413 narration lines, 2,157 subtitle cues, 15 of 15 gates on both episodes.</li>
+        </ul>
+        <p class="links"><a href="https://ifishlin.github.io/ai-production-line/">Site</a> <a href="https://github.com/ifishlin/ai-production-line">Repository</a></p>
+      </div>
     </article>
 
-    <article class="item">
-      <h3>Clinical data skills: what an AI assistant may see</h3>
-      <p class="what">Two reusable Codex skills · 2026 · MIT</p>
-      <ul>
-        <li>Minimum-disclosure access to clinical genomic files: the assistant returns an aggregate through a suitable tool and keeps individual records out of the conversation.</li>
-        <li>A project standard with a canonical layout, an append-only analysis log and file-level provenance for every reported result.</li>
-      </ul>
-      <p class="more"><a href="https://github.com/ifishlin/clinical-data-skills">Repository</a></p>
+    <article class="entry">
+      <div class="when">2026<br>Skills</div>
+      <div>
+        <h3>Clinical data skills: what an AI assistant may see<span class="tag">MIT</span></h3>
+        <p class="meta">Two reusable Codex skills for working with clinical genomic data</p>
+        <ul>
+          <li>Minimum-disclosure access to clinical genomic files: the assistant returns an aggregate through a suitable tool and keeps individual records out of the conversation.</li>
+          <li>A project standard with a canonical layout, an append-only analysis log and file-level provenance for every reported result.</li>
+        </ul>
+        <p class="links"><a href="https://github.com/ifishlin/clinical-data-skills">Repository</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article class="entry">
+      <div class="when"><mark>[MM YYYY]</mark><br>– present</div>
+      <div>
+        <h3><mark>[Current position]</mark></h3>
+        <p class="meta"><mark>[Institute]</mark>, University of Bonn</p>
+        <ul>
+          <li>Reconstructed and documented a Snakemake workflow for GATK-gCNV cohort training: four cohort sizes, staged parameter sweeps, GIAB benchmarking, and the model artifacts each configuration produced.</li>
+          <li>Developed a Python CLI for sequencing QC that validates BAM/CRAM inputs, normalizes evidence from several tools and flags discordant or ambiguous samples for review; verified with synthetic scenarios and automated tests.</li>
+          <li>Built the SV Annotation Platform above to obtain expert labels for a genotype classifier.</li>
+        </ul>
+      </div>
     </article>
 
-  </div>
-</section>
+    <article class="entry">
+      <div class="when"><mark>[YYYY]</mark><br>– <mark>[YYYY]</mark></div>
+      <div>
+        <h3><mark>[Position]</mark></h3>
+        <p class="meta">Computational Epigenomics, German Cancer Research Center (DKFZ), Heidelberg</p>
+        <ul>
+          <li>Led the Pipeline Olympics benchmark: workflow implementation in CWL, evaluation design, analysis and the paper.</li>
+        </ul>
+      </div>
+    </article>
 
-<section>
-  <h2>Experience</h2>
+    <article class="entry">
+      <div class="when"><mark>[YYYY]</mark><br>– <mark>[YYYY]</mark></div>
+      <div>
+        <h3><mark>[Degree, e.g. PhD in Bioinformatics]</mark></h3>
+        <p class="meta">National Taiwan University, Taipei</p>
+        <ul>
+          <li><mark>[Thesis topic or one line on the research]</mark></li>
+        </ul>
+      </div>
+    </article>
+  </section>
 
-  <div class="exp">
-    <p class="when"><mark>[Month YYYY]</mark> – present</p>
-    <h3><mark>[Current position]</mark>, <mark>[Institute]</mark>, University of Bonn</h3>
-    <ul>
-      <li>Reconstructed and documented a Snakemake workflow for GATK-gCNV cohort training: four cohort sizes, staged parameter sweeps, GIAB benchmarking, and the model artifacts each configuration produced.</li>
-      <li>Developed a Python CLI for sequencing QC that validates BAM/CRAM inputs, normalizes evidence from several tools and flags discordant or ambiguous samples for review; verified with synthetic scenarios and automated tests.</li>
-      <li>Built the SV Annotation Platform above to obtain expert labels for a genotype classifier.</li>
-    </ul>
-  </div>
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python (NumPy, pandas, scikit-learn), R (DESeq2, RnBeads, DSS), SQL, Bash</dd>
+      <dt>Workflows</dt><dd>CWL, Snakemake, Docker, Linux, Git, GitHub Actions, AWS Athena</dd>
+      <dt>Genomics</dt><dd>Bisulfite and WGBS, RNA-seq, structural variants and CNV (GATK-gCNV), QC of BAM, CRAM and VCF</dd>
+      <dt>Language models</dt><dd>Claude Code and Codex in multi-step workflows, structured-output validation, local models with Ollama, retrieval with Chroma</dd>
+    </dl>
+  </section>
 
-  <div class="exp">
-    <p class="when"><mark>[YYYY]</mark> – <mark>[YYYY]</mark></p>
-    <h3><mark>[Position]</mark>, Computational Epigenomics, German Cancer Research Center (DKFZ), Heidelberg</h3>
-    <ul>
-      <li>Led the Pipeline Olympics benchmark: workflow implementation in CWL, evaluation design, analysis and the paper.</li>
-    </ul>
-  </div>
+  <section id="publication">
+    <h2>Publication</h2>
+    <p class="pub">Lin Y-Y, Breuer K, Weichenhan D, et al. <span class="title">Pipeline Olympics: continuable benchmarking of computational workflows for DNA methylation sequencing data against an experimental gold standard.</span> <em>Nucleic Acids Research</em> 53(19):gkaf970 (2025). <a href="https://doi.org/10.1093/nar/gkaf970">doi:10.1093/nar/gkaf970</a></p>
+  </section>
 
-  <div class="exp">
-    <p class="when"><mark>[YYYY]</mark> – <mark>[YYYY]</mark></p>
-    <h3><mark>[Degree, e.g. PhD in Bioinformatics]</mark>, National Taiwan University, Taipei</h3>
-    <ul>
-      <li><mark>[Thesis topic or one line on the research]</mark></li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Skills</h2>
-  <div class="skills">
-    <div><b>Languages and analysis</b>Python (NumPy, pandas, scikit-learn), R (DESeq2, RnBeads, DSS), SQL, Bash</div>
-    <div><b>Workflows and infrastructure</b>CWL, Snakemake, Docker, Linux, Git, GitHub Actions, AWS Athena</div>
-    <div><b>Genomics</b>Bisulfite and WGBS, RNA-seq, structural variants and CNV (GATK-gCNV), QC of BAM/CRAM/VCF</div>
-    <div><b>Language-model tooling</b>Claude Code and Codex in multi-step workflows, structured-output validation, local models with Ollama, retrieval with Chroma</div>
-  </div>
-</section>
-
-<section>
-  <h2>Publication</h2>
-  <p class="pub">Lin Y-Y, Breuer K, Weichenhan D, et al. Pipeline Olympics: continuable benchmarking of computational workflows for DNA methylation sequencing data against an experimental gold standard. <em>Nucleic Acids Research</em> 53(19):gkaf970 (2025). <a href="https://doi.org/10.1093/nar/gkaf970">doi:10.1093/nar/gkaf970</a></p>
-</section>
-
-<footer>
-  <p>YuYu Lin · <a href="https://github.com/ifishlin">github.com/ifishlin</a> · Last updated December 2026.</p>
-</footer>
+  <footer>
+    <span>YuYu Lin</span>
+    <span>Updated December 2026</span>
+  </footer>
 </main>
+
+</div>
 </body>
 </html>
