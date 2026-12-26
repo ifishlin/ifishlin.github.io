@@ -156,22 +156,22 @@
         <h3>Pipeline Olympics: benchmarking DNA methylation sequencing workflows</h3>
         <p class="meta">First author, <em>Nucleic Acids Research</em> 53(19), 2025 · Division of Cancer Epigenomics, DKFZ</p>
         <ul>
-          <li>The most comprehensive benchmark of bisulfite sequencing workflows to date: ten pipelines across five sequencing protocols, evaluated against an experimental gold standard rather than simulated data.</li>
+          <li>Benchmarked ten DNA methylation sequencing workflows across five sequencing protocols against an experimental gold standard.</li>
           <li>Every workflow implemented in Common Workflow Language with Docker, so the benchmark can be continued by others with new tools and new protocols.</li>
           <li>Protocol-specific workflow recommendations, an interactive portal and the analysis code in R.</li>
         </ul>
-        <p class="links"><a href="https://doi.org/10.1093/nar/gkaf970">Paper</a> <a href="https://github.com/CompEpigen/PipelineOlympics">Benchmark resources</a> <a href="https://github.com/ifishlin/Benchmarking_CWL">CWL workflows</a></p>
+        <p class="links"><a href="https://doi.org/10.1093/nar/gkaf970">Paper</a> <a href="https://github.com/CompEpigen/PipelineOlympics">Official repository</a> <a href="https://compepigen.github.io/PipelineOlympics/">Interactive results</a></p>
       </div>
     </article>
 
     <article class="entry">
       <div class="when">2025<br>Machine learning</div>
       <div>
-        <h3>Variant pathogenicity from AlphaGenome functional profiles</h3>
-        <p class="meta">University Hospital Bonn · code on the institute's GitLab</p>
+        <h3>AlphaGenome ClinVar benchmark</h3>
+        <p class="meta">University Hospital Bonn · applied machine learning</p>
         <ul>
-          <li>A classifier for variant pathogenicity trained on AlphaGenome functional predictions with ClinVar labels.</li>
-          <li>Reproducible pipelines comparing several model families, with visual analytics for evaluation and feature interpretation.</li>
+          <li>Trained a gradient-boosted classifier on ClinVar and evaluated it with gene-grouped cross-validation.</li>
+          <li>Adding AlphaGenome scores to positional annotations increased mean F1 from 0.605 to 0.717 (+0.112) with the same held-out genes.</li>
         </ul>
       </div>
     </article>
@@ -179,11 +179,23 @@
     <article class="entry">
       <div class="when">2025<br>Workflow</div>
       <div>
-        <h3>GATK gCNV tuning against GIAB HG002</h3>
-        <p class="meta">University Hospital Bonn · Snakemake · code on the institute's GitLab</p>
+        <h3>GATK gCNV training and tuning</h3>
+        <p class="meta">University Hospital Bonn · Snakemake · GIAB benchmarking</p>
         <ul>
-          <li>A workflow for parameter optimisation of GATK gCNV in cohort and case modes: four cohort sizes, staged parameter sweeps, benchmark collection and the model artifacts each configuration produced.</li>
-          <li>Operating points chosen on the sensitivity–precision trade-off, with the reference set's coverage of event types made explicit.</li>
+          <li>Reconstructed a Snakemake workflow linking cohort-size comparisons and staged parameter sweeps to GIAB benchmark results and model configurations.</li>
+          <li>Documented the recall–precision trade-off and the variant types represented in the reference set.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Genomics<br>Workflow</div>
+      <div>
+        <h3>Structural variant workflow architecture</h3>
+        <p class="meta">Snakemake · collaborative genomics workflow</p>
+        <ul>
+          <li>Implemented workflow components for structural variant calling and output standardization.</li>
+          <li>The workflow brings standardized calls and sequencing evidence together in a common representation for downstream analysis.</li>
         </ul>
       </div>
     </article>
@@ -253,7 +265,9 @@
         <p class="meta">Core Unit for Bioinformatics Data Analysis (CUBA), University Hospital Bonn</p>
         <ul>
           <li>Develops and benchmarks bioinformatic tools and workflows for clinical and translational research: CNV and SV calling, methylation arrays, small RNA, variant pathogenicity.</li>
-          <li>QC reporting and analysis workflows under version control and CI/CD for routine WES.</li>
+          <li>Compared somatic variant-calling workflows on tumor exomes, audited contamination QC, and assessed how variant filtering affected downstream DNA repair pathway analyses.</li>
+          <li>Contributed to a differential abundance workflow for RNA-seq and mass-spectrometry proteomics, with shared R outputs and tests on public fixtures.</li>
+          <li>Developed a Python sequencing QC CLI that validates BAM/CRAM inputs, normalizes tool outputs and flags ambiguous or discordant cases for review. Verified reporting with five synthetic scenarios and nine automated tests.</li>
         </ul>
       </div>
     </article>
