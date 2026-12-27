@@ -189,28 +189,15 @@
     </article>
 
     <article class="entry">
-      <div class="when">Genomics<br>Workflow</div>
+      <div class="when">Genomics<br>Workflow and app</div>
       <div>
-        <h3>Structural variant workflow architecture</h3>
-        <p class="meta">Snakemake · collaborative genomics workflow</p>
+        <h3>Structural variant workflow and expert annotation</h3>
+        <p class="meta">Snakemake, Python, Flask, samplot and IGV · collaborative genomics project</p>
         <ul>
-          <li>Implemented workflow components for structural variant calling and output standardization.</li>
-          <li>The workflow brings standardized calls and sequencing evidence together in a common representation for downstream analysis.</li>
+          <li>Implemented workflow components that standardize calls from multiple structural variant callers and combine them with sequencing evidence.</li>
+          <li>Built an annotation platform where experts review each variant–sample pair using coverage plots and a genome browser. The platform records expert-confirmed labels to build a curated training dataset for a downstream genotype classifier.</li>
         </ul>
-      </div>
-    </article>
-
-    <article class="entry">
-      <div class="when">2026<br>Web app</div>
-      <div>
-        <h3>SV Annotation Platform: ground truth from expert review<span class="tag">MIT</span></h3>
-        <p class="meta">Python, Flask, samplot and IGV · built to label structural variants for a genotype classifier</p>
-        <ul>
-          <li>Puts a coverage plot and a genome browser in front of an expert for one variant in one sample, and records the call the moment it is made.</li>
-          <li>Sampling is designed up front: a uniform layer for honest accuracy estimates, a quota layer for scarce variant types, samples spread across families so relatives do not give near-duplicate answers.</li>
-          <li>Ships with synthetic data and five test suites; the randomness suite found two real sampling bugs.</li>
-        </ul>
-        <p class="links"><a href="https://github.com/ifishlin/sv-annotation-platform">Repository</a></p>
+        <p class="links"><a href="https://github.com/ifishlin/sv-annotation-platform">Annotation platform demo</a></p>
       </div>
     </article>
 
