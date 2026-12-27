@@ -57,7 +57,7 @@
   .side .role { margin: 0 0 28px; color: var(--ink-2); font-size: 1rem; line-height: 1.45; max-width: 24em; }
   .side nav { display: flex; flex-direction: column; gap: 2px; margin-bottom: 36px; counter-reset: nav; }
   .side nav a { color: var(--ink); text-decoration: none; padding: 6px 0; font-size: 0.95rem; display: flex; gap: 12px; align-items: baseline; }
-  .side nav a::before { content: counter(nav, decimal-leading-zero); counter-increment: nav; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
+  .side nav a:not(.nav-personal)::before { content: counter(nav, decimal-leading-zero); counter-increment: nav; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
   .side nav a:hover { color: var(--accent); }
   @media (max-width: 900px) { .side nav { flex-direction: row; flex-wrap: wrap; gap: 4px 20px; } }
   .contact { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 0.92rem; color: var(--ink-2); }
@@ -135,7 +135,7 @@
     <a href="#education">Education</a>
     <a href="#skills">Skills</a>
     <a href="#publications">Publications</a>
-    <a href="#personal">Personal Projects</a>
+    <a class="nav-personal" href="#personal">Personal Projects</a>
   </nav>
   <div class="contact">
     <a href="mailto:ifishlin324@gmail.com">ifishlin324@gmail.com</a>
