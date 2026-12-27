@@ -182,8 +182,8 @@
         <h3>GATK gCNV training and tuning</h3>
         <p class="meta">University Hospital Bonn · Snakemake · GIAB benchmarking</p>
         <ul>
-          <li>Reconstructed a Snakemake workflow linking cohort-size comparisons and staged parameter sweeps to GIAB benchmark results and model configurations.</li>
-          <li>Documented the recall–precision trade-off and the variant types represented in the reference set.</li>
+          <li>Reconstructed and documented the Snakemake workflow for routine GATK-gCNV model maintenance at University Hospital Bonn. The team retrains the model every six months and whenever experimental conditions change.</li>
+          <li>Linked cohort-size comparisons and parameter sweeps to GIAB benchmark results, documenting the recall–precision trade-off and the event types covered by the reference set.</li>
         </ul>
       </div>
     </article>
@@ -265,8 +265,8 @@
         <p class="meta">Core Unit for Bioinformatics Data Analysis (CUBA), University Hospital Bonn</p>
         <ul>
           <li>Develops and benchmarks bioinformatic tools and workflows for clinical and translational research: CNV and SV calling, methylation arrays, small RNA, variant pathogenicity.</li>
-          <li>Compared somatic variant-calling workflows on tumor exomes, audited contamination QC, and assessed how variant filtering affected downstream DNA repair pathway analyses.</li>
-          <li>Contributed to a differential abundance workflow for RNA-seq and mass-spectrometry proteomics, with shared R outputs and tests on public fixtures.</li>
+          <li><strong>Tumor exome workflow benchmarking.</strong> Compared somatic variant calls from nf-core/sarek and nf-core/oncoanalyser and adapted oncoanalyser to make intermediate evidence available for auditing. Used COSMIC mutational signature fitting to assess how variant filtering affected the results.</li>
+          <li><strong>Qb differential abundance workflows.</strong> Contributed to a reusable RNA-seq and mass-spectrometry proteomics workflow that preserves assay-specific modeling and standardizes R results and plots. Both paths were exercised with public test data.</li>
           <li>Developed a Python sequencing QC CLI that validates BAM/CRAM inputs, normalizes tool outputs and flags ambiguous or discordant cases for review. Verified reporting with five synthetic scenarios and nine automated tests.</li>
         </ul>
       </div>
