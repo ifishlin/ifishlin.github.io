@@ -57,7 +57,7 @@
   .side .role { margin: 0 0 28px; color: var(--ink-2); font-size: 1rem; line-height: 1.45; max-width: 24em; }
   .side nav { display: flex; flex-direction: column; gap: 2px; margin-bottom: 36px; counter-reset: nav; }
   .side nav a { color: var(--ink); text-decoration: none; padding: 6px 0; font-size: 0.95rem; display: flex; gap: 12px; align-items: baseline; }
-  .side nav a:not(.nav-personal)::before { content: counter(nav, decimal-leading-zero); counter-increment: nav; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
+  .side nav a::before { content: counter(nav, decimal-leading-zero); counter-increment: nav; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
   .side nav a:hover { color: var(--accent); }
   @media (max-width: 900px) { .side nav { flex-direction: row; flex-wrap: wrap; gap: 4px 20px; } }
   .contact { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 0.92rem; color: var(--ink-2); }
@@ -131,11 +131,11 @@
   <p class="role">Senior bioinformatician and research software engineer. Genomic workflows, model benchmarking, and LLM-assisted tools.</p>
   <nav aria-label="Sections">
     <a href="#work">Selected work</a>
+    <a href="#personal">Personal Projects</a>
     <a href="#experience">Experience</a>
     <a href="#education">Education</a>
     <a href="#skills">Skills</a>
     <a href="#publications">Publications</a>
-    <a class="nav-personal" href="#personal">Personal Projects</a>
   </nav>
   <div class="contact">
     <a href="mailto:ifishlin324@gmail.com">ifishlin324@gmail.com</a>
@@ -227,6 +227,22 @@
           <li>A project standard covering directory layout, analysis logs and provenance for reported results.</li>
         </ul>
         <p class="links"><a href="https://github.com/ifishlin/clinical-data-skills">Repository</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="personal">
+    <h2>Personal Projects</h2>
+    <article class="entry">
+      <div class="when">2026<br>Case study</div>
+      <div>
+        <h3>AI engineering for animation, video and localization</h3>
+        <p class="meta">Independent portfolio demo · Python, Claude Code, Codex and local models</p>
+        <ul>
+          <li>Designed workflows that validate model outputs, pause for human review and record the cost of model calls.</li>
+          <li>Separated translation and review into distinct agent roles, with automated subtitle checks before delivery.</li>
+        </ul>
+        <p class="links"><a href="https://ifishlin.github.io/ai-production-line/">Demo site</a> <a href="https://github.com/ifishlin/ai-production-line">Case studies and runnable demos</a></p>
       </div>
     </article>
   </section>
@@ -336,22 +352,6 @@
       <li><span class="t">Integrated transcriptomic–genomic tool Texomer profiles cancer tissues.</span><br><span class="v">Wang F, Zhang S, Kim T-B, Lin Y-Y, et al. <em>Nature Methods</em>, 2019. <a href="https://doi.org/10.1038/s41592-019-0388-9">doi:10.1038/s41592-019-0388-9</a></span></li>
       <li><span class="t">HAHap: a read-based haplotyping method using hierarchical assembly.</span><span class="first">first author</span><br><span class="v">Lin Y-Y, Wu PC, Chen P-L, Oyang Y-J, Chen C-Y. <em>PeerJ</em> 6:e5852, 2018. <a href="https://doi.org/10.7717/peerj.5852">doi:10.7717/peerj.5852</a></span></li>
     </ul>
-  </section>
-
-  <section id="personal">
-    <h2>Personal Projects</h2>
-    <article class="entry">
-      <div class="when">2026<br>Case study</div>
-      <div>
-        <h3>AI engineering for animation, video and localization</h3>
-        <p class="meta">Independent portfolio demo · Python, Claude Code, Codex and local models</p>
-        <ul>
-          <li>Designed workflows that validate model outputs, pause for human review and record the cost of model calls.</li>
-          <li>Separated translation and review into distinct agent roles, with automated subtitle checks before delivery.</li>
-        </ul>
-        <p class="links"><a href="https://ifishlin.github.io/ai-production-line/">Demo site</a> <a href="https://github.com/ifishlin/ai-production-line">Case studies and runnable demos</a></p>
-      </div>
-    </article>
   </section>
 
   <footer>
