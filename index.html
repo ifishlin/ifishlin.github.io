@@ -52,6 +52,7 @@
   /* Left column */
   .side { position: sticky; top: 0; align-self: start; padding: 72px 0 48px; min-height: 100vh; display: flex; flex-direction: column; }
   @media (max-width: 900px) { .side { position: static; min-height: 0; padding: 48px 0 8px; } }
+  .headshot { display: block; width: 96px; height: 96px; border-radius: 50%; margin-bottom: 16px; }
   .side h1 { font-family: var(--display); font-weight: 600; font-size: 2.6rem; line-height: 1; margin: 0 0 6px; letter-spacing: -0.015em; font-variation-settings: "opsz" 144; }
   .side .degree { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); margin: 0 0 14px; }
   .side .role { margin: 0 0 28px; color: var(--ink-2); font-size: 1rem; line-height: 1.45; max-width: 24em; }
@@ -126,6 +127,7 @@
 <div class="page">
 
 <aside class="side">
+  <img class="headshot" src="linkedin-portrait.jpg" alt="Portrait of Yu-Yu Lin" width="100" height="100">
   <h1>Yu-Yu Lin</h1>
   <p class="degree">PhD, Bioinformatics</p>
   <p class="role">Senior bioinformatician and research software engineer. Genomic workflows, benchmarking, machine learning, and production systems built on language models.</p>
@@ -331,12 +333,10 @@
   <section id="skills">
     <h2>Skills</h2>
     <dl class="skills">
-      <dt>Languages</dt><dd>Python, R, C/C++, Java, JavaScript, SQL, Bash</dd>
-      <dt>Machine learning</dt><dd>scikit-learn, PyTorch, TensorFlow; model benchmarking and evaluation design</dd>
-      <dt>Workflows</dt><dd>Snakemake, Nextflow, CWL; Docker, Conda, GitHub and GitLab CI/CD, OpenStack, HPC</dd>
-      <dt>Genomics</dt><dd>WGBS and methylation arrays, WES and WGS variant calling, CNV and SV, RNA-seq and small RNA, phasing</dd>
-      <dt>Web and data</dt><dd>Django, Flask, PostgreSQL, NoSQL, RabbitMQ and Celery</dd>
-      <dt>Language models</dt><dd>Claude Code and Codex in multi-step workflows, structured-output validation, local models with Ollama, retrieval with Chroma</dd>
+      <dt>Programming &amp; data</dt><dd>Python, pandas, R and SQL</dd>
+      <dt>Applied machine learning</dt><dd>Feature engineering, model benchmarking and validation, scikit-learn, and prior experience with PyTorch</dd>
+      <dt>Workflow engineering</dt><dd>Linux, Git, automated testing, CI/CD, Docker, Snakemake, Nextflow, OpenStack and HPC</dd>
+      <dt>Bioinformatics</dt><dd>NGS analysis, variant calling, and integration of genomic and proteomic data</dd>
     </dl>
   </section>
 
