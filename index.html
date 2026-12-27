@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yu-Yu Lin</title>
-<meta name="description" content="Yu-Yu Lin, PhD. Senior bioinformatician and research software engineer: genomic workflows, benchmarking, applied machine learning in genomics, and LLM-assisted tools.">
+<meta name="description" content="Yu-Yu Lin, PhD. Senior bioinformatician and research software engineer specializing in applied machine learning, genomic analysis, reproducible computational workflows, and AI-assisted systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
@@ -128,7 +128,7 @@
 <aside class="side">
   <h1>Yu-Yu Lin</h1>
   <p class="degree">PhD, Bioinformatics</p>
-  <p class="role">Senior bioinformatician and research software engineer. Genomic workflows, model benchmarking, and LLM-assisted tools.</p>
+  <p class="role">Senior bioinformatician and research software engineer specializing in applied machine learning, genomic analysis, reproducible computational workflows, and AI-assisted systems.</p>
   <nav aria-label="Sections">
     <a href="#work">Selected work</a>
     <a href="#personal">Personal Projects</a>
@@ -145,7 +145,7 @@
 </aside>
 
 <main class="content">
-  <p class="intro">I work at University Hospital Bonn, where I develop and maintain genomic analysis workflows, perform sequencing quality control, and analyze exome and RNA-seq data. My background in software engineering informs how I build reproducible workflows and evaluate models.</p>
+  <p class="intro">I work at University Hospital Bonn, developing and benchmarking computational methods for clinical genomics and biomedical research. My background in software engineering informs my approach to machine learning, reproducible analysis, and reliable production workflows.</p>
   <p class="where">Senior Bioinformatician, <a href="https://www.btc.uni-bonn.de/en/core-facilities/bioinformatics/home">Core Unit for Bioinformatics Data Analysis</a>, University Hospital Bonn · based in Heidelberg, Germany</p>
 
   <section id="work">
@@ -157,9 +157,8 @@
         <h3>Pipeline Olympics: benchmarking DNA methylation sequencing workflows</h3>
         <p class="meta">First author, <em>Nucleic Acids Research</em> 53(19), 2025 · Division of Cancer Epigenomics, DKFZ</p>
         <ul>
-          <li>Implemented and benchmarked ten DNA methylation sequencing workflows across five protocols using experimentally assayed reference sites.</li>
-          <li>Published the Common Workflow Language definitions and containerized tools to support reuse and extension.</li>
-          <li>Protocol-specific workflow recommendations, an interactive portal and the analysis code in R.</li>
+          <li>Implemented and systematically benchmarked ten DNA methylation sequencing workflows across five protocols using experimentally assayed reference sites.</li>
+          <li>Developed protocol-specific workflow recommendations and published reusable CWL workflows, containerized tools, R analysis code, and an interactive results portal.</li>
         </ul>
         <p class="links"><a href="https://doi.org/10.1093/nar/gkaf970">Paper</a> <a href="https://github.com/CompEpigen/PipelineOlympics">Official repository</a> <a href="https://compepigen.github.io/PipelineOlympics/">Interactive results</a></p>
       </div>
@@ -171,8 +170,8 @@
         <h3>AlphaGenome ClinVar benchmark</h3>
         <p class="meta">Applied machine learning · research benchmark</p>
         <ul>
-          <li>Investigated whether AlphaGenome predictions provide additional information beyond conventional genomic positional annotations for distinguishing pathogenic from benign ClinVar variants, using a gradient-boosted classifier with gene-grouped cross-validation.</li>
-          <li>Incorporating AlphaGenome scores improved the mean F1 score from 0.605 to 0.717 (+18.5% relative improvement) across identical cross-validation folds.</li>
+          <li>Investigated whether AlphaGenome predictions provide additional information beyond genomic positional annotations for distinguishing pathogenic from benign ClinVar variants, using gradient boosting and gene-grouped cross-validation.</li>
+          <li>Incorporating AlphaGenome scores improved mean F1 from 0.605 to 0.717 across identical cross-validation folds (+18.5% relative improvement).</li>
         </ul>
         <p class="links"><a href="https://github.com/ifishlin/alphagenome-clinvar-benchmark">Benchmark repository</a></p>
       </div>
@@ -181,10 +180,10 @@
     <article class="entry">
       <div class="when">2025<br>Workflow</div>
       <div>
-        <h3>GATK gCNV training and tuning</h3>
-        <p class="meta">University Hospital Bonn · Snakemake · GIAB benchmarking</p>
+        <h3>GATK-gCNV model training and benchmarking</h3>
+        <p class="meta">Clinical bioinformatics · model lifecycle management</p>
         <ul>
-          <li>Reconstructed and documented a Snakemake-based GATK-gCNV workflow supporting biweekly clinical CNV analyses at University Hospital Bonn, with an emphasis on accuracy, reliability, and reproducibility.</li>
+          <li>Reconstructed and documented a Snakemake-based GATK-gCNV workflow supporting clinical CNV analyses every two weeks at University Hospital Bonn, where accuracy and reproducibility are essential.</li>
           <li>Evaluated training cohort sizes and model parameters against GIAB benchmarks to guide reliable model retraining and characterize recall–precision trade-offs.</li>
         </ul>
       </div>
@@ -193,11 +192,12 @@
     <article class="entry">
       <div class="when">Genomics<br>Workflow and app</div>
       <div>
-        <h3>Structural variant workflow and expert annotation</h3>
-        <p class="meta">Snakemake, Python, Flask, samplot and IGV · collaborative genomics project</p>
+        <h3>Structural variant analysis and machine learning</h3>
+        <p class="meta">Machine learning · expert annotation · collaborative genomics research</p>
         <ul>
-          <li>Implemented workflow components that standardize calls from multiple structural variant callers and combine them with sequencing evidence.</li>
-          <li>Built an annotation platform for reviewing variant–sample pairs with coverage plots and a genome browser. It captures expert judgments as candidate training labels for a downstream genotype classifier.</li>
+          <li>Developed workflow components integrating predictions from multiple structural variant callers and sequencing evidence for machine learning-based genotype prediction.</li>
+          <li>Built an expert annotation platform with coverage visualization and genome browser integration to collect candidate training labels for the downstream classifier.</li>
+          <li>Further methodological details and results are withheld pending publication.</li>
         </ul>
         <p class="links"><a href="https://github.com/ifishlin/snakemake-sv-workflow-skeleton">Workflow architecture demo</a> <a href="https://github.com/ifishlin/sv-annotation-platform">Annotation platform demo</a></p>
       </div>
@@ -209,10 +209,10 @@
         <h3>Core-facility analysis workflows</h3>
         <p class="meta">University Hospital Bonn · routine and translational research support</p>
         <ul>
-          <li>Illumina EPIC DNA methylation arrays: preprocessing, QC, normalisation, probe filtering, annotation and cohort-level profiling. <a href="https://github.com/ifishlin/metukb-epic-methylation-pipeline">Repository</a></li>
-          <li>Viral small RNA profiling for YFV and DENV cap0 and cap1 conditions: trimming, Bowtie alignment, strand and length analysis, genome-wide depth, normalisation and statistical modelling. <a href="https://github.com/ifishlin/vsirna-cap-effect">Repository</a></li>
-          <li>A structural variant reporting tool that merges, annotates and filters calls from several callers into HTML, VCF and TSV; a QC reporting framework for routine WES under version control and CI/CD.</li>
-          <li>SexQC checks genetic sex concordance from sequencing alignments and generates a per-sample QC report. <a href="https://github.com/ifishlin/sexqc">SexQC demo</a></li>
+          <li>Developed reproducible Illumina EPIC methylation array workflows covering preprocessing, quality control, normalization, annotation and cohort-level profiling. <a href="https://github.com/ifishlin/metukb-epic-methylation-pipeline">Repository</a></li>
+          <li>Implemented viral small RNA analysis for YFV and DENV, integrating alignment, strand and length profiling, genome-wide coverage, normalization and statistical modeling. <a href="https://github.com/ifishlin/vsirna-cap-effect">Repository</a></li>
+          <li>Developed multi-caller SV reporting and routine WES quality-control workflows with version control and CI/CD.</li>
+          <li>Developed SexQC to assess genetic sex concordance from sequencing alignments and generate per-sample QC reports. <a href="https://github.com/ifishlin/sexqc">SexQC demo</a></li>
         </ul>
       </div>
     </article>
@@ -220,11 +220,11 @@
     <article class="entry">
       <div class="when">2026<br>Skills</div>
       <div>
-        <h3>Clinical data skills: what an AI assistant may see<span class="tag">MIT</span></h3>
-        <p class="meta">Two reusable Codex skills for working with clinical genomic data</p>
+        <h3>AI agent skills for clinical genomic data<span class="tag">MIT</span></h3>
+        <p class="meta">Domain-specific AI tools · data governance · reproducibility</p>
         <ul>
-          <li>An assistant guidance skill that calls for approved summary tools and limits what clinical genomic information is brought into the conversation.</li>
-          <li>A project standard covering directory layout, analysis logs and provenance for reported results.</li>
+          <li>Developed reusable Codex skills that guide AI assistants toward approved summary tools and restrict clinical genomic information introduced into conversations.</li>
+          <li>Defined project conventions for directory structure, analysis logging and result provenance to support reproducible and traceable AI-assisted analyses.</li>
         </ul>
         <p class="links"><a href="https://github.com/ifishlin/clinical-data-skills">Repository</a></p>
       </div>
@@ -236,9 +236,12 @@
     <article class="entry">
       <div class="when">2026<br>Case study</div>
       <div>
-        <h3>Animated science stories for my son</h3>
-        <p class="meta">Personal project · AI-assisted animation and localization</p>
-        <p>I make animated science stories for my son. One episode asks whether you could outrun a T. rex. I built an AI-assisted workflow to turn questions like that into storyboards, narrated animations and subtitles, and I review the results before sharing them.</p>
+        <h3>AI engineering for animation, video and localization</h3>
+        <p class="meta">Generative AI · agent-based workflows · Python</p>
+        <ul>
+          <li>Designed AI-assisted production workflows with automated output validation, human review checkpoints and model-call cost tracking.</li>
+          <li>Implemented separate translation and review agent roles, with automated subtitle validation before delivery.</li>
+        </ul>
         <p class="links"><a href="https://ifishlin.github.io/ai-production-line/">Demo site</a> <a href="https://github.com/ifishlin/ai-production-line">Case studies and runnable demos</a></p>
       </div>
     </article>
@@ -253,10 +256,10 @@
         <h3>Senior Bioinformatician / Research Software Engineer</h3>
         <p class="meta"><a href="https://www.btc.uni-bonn.de/en/core-facilities/bioinformatics/home">Core Unit for Bioinformatics Data Analysis (CUBA)</a>, University Hospital Bonn</p>
         <ul>
-          <li>Develops and benchmarks bioinformatic tools and workflows for clinical and translational research: CNV and SV calling, methylation arrays, small RNA, variant pathogenicity.</li>
-          <li><strong>Tumor exome workflow benchmarking.</strong> Compared somatic variant calls from nf-core/sarek and nf-core/oncoanalyser. The team adapted oncoanalyser to expose intermediate evidence, and I used COSMIC mutational signature fitting to assess the effects of variant filtering.</li>
-          <li><strong>Qb differential abundance workflows.</strong> Contributed to a reusable RNA-seq and mass-spectrometry proteomics workflow that preserves assay-specific modeling and standardizes R results and plots. Project records document runs of both analysis paths on public test data.</li>
-          <li>Developed a Python sequencing QC CLI that validates BAM/CRAM inputs, normalizes tool outputs and flags ambiguous or discordant cases for review. Verified reporting with five synthetic scenarios and nine automated tests.</li>
+          <li>Develop and benchmark computational methods for clinical genomics and translational research, including CNV and SV analysis, methylation profiling, small RNA analysis and machine learning-based variant assessment.</li>
+          <li>Benchmark somatic variant calls from nf-core/sarek and nf-core/oncoanalyser; use COSMIC mutational signature fitting to assess the effects of variant filtering.</li>
+          <li>Contribute to reusable RNA-seq and mass-spectrometry proteomics workflows that preserve assay-specific statistical modeling and standardize results and visualization.</li>
+          <li>Developed a Python sequencing QC CLI with input validation, normalized tool outputs and flags for ambiguous or discordant cases; verified reporting using five synthetic scenarios and nine automated tests.</li>
         </ul>
       </div>
     </article>
@@ -272,8 +275,8 @@
         <h3>Postdoctoral Researcher</h3>
         <p class="meta">Division of Cancer Epigenomics, German Cancer Research Center (DKFZ), Heidelberg · Prof. Pavlo Lutsik</p>
         <ul>
-          <li>Implemented the Pipeline Olympics workflows, analyzed benchmark data and co-wrote the first-author paper.</li>
-          <li>Developed components of workflUX, an open-source web platform for configuring and running Common Workflow Language (CWL) workflows. <a href="https://github.com/workflux/workflUX">workflUX</a></li>
+          <li>Implemented and benchmarked DNA methylation sequencing workflows, analyzed experimental benchmark data and co-wrote the resulting first-author publication.</li>
+          <li>Developed components of workflUX, an open-source web platform for configuring and executing CWL workflows. <a href="https://github.com/workflux/workflUX">workflUX</a></li>
         </ul>
       </div>
     </article>
@@ -284,8 +287,8 @@
         <h3>Visiting Scholar</h3>
         <p class="meta">Bioinformatics and Computational Biology, MD Anderson Cancer Center, Houston · Dr. Ken Chen</p>
         <ul>
-          <li>Led development of novoBreak-phase, an unpublished method that combines short and long reads for structural variant calling and phasing.</li>
-          <li>Contributed to the software release of Texomer, a tool for joint analysis of tumour exome and transcriptome data (<em>Nature Methods</em>, 2019).</li>
+          <li>Led development of novoBreak-phase, an unpublished computational method integrating short- and long-read sequencing for structural variant calling and phasing.</li>
+          <li>Contributed to the software release of Texomer for joint tumor exome and transcriptome analysis (<em>Nature Methods</em>, 2019).</li>
         </ul>
       </div>
     </article>
@@ -296,7 +299,7 @@
         <h3>Research Intern, i5k Workspace</h3>
         <p class="meta">National Agricultural Library, USDA · Dr. Monica Poelchau</p>
         <ul>
-          <li>Developed features for the i5k Workspace web platform and processed genomic data. <a href="https://github.com/NAL-i5K/genomics-workspace">genomics-workspace</a></li>
+          <li>Developed features for the i5k Workspace genomics web platform and processed genomic datasets. <a href="https://github.com/NAL-i5K/genomics-workspace">genomics-workspace</a></li>
         </ul>
       </div>
     </article>
@@ -307,7 +310,7 @@
         <h3>Software Engineering and Data Systems</h3>
         <p class="meta">SYSCOM Computer Engineering; Service &amp; Quality Technology; Taipei City Department of Information Technology</p>
         <ul>
-          <li>Eight years building and running large public-sector systems in Taiwan: the national archives database, the criminal investigation data query system, and the Taipei City vehicle registration system.</li>
+          <li>Eight years of software engineering experience building and operating large public-sector information systems in Taiwan, including national archives, criminal investigation data queries and municipal vehicle registration.</li>
         </ul>
       </div>
     </article>
@@ -332,10 +335,11 @@
   <section id="skills">
     <h2>Skills</h2>
     <dl class="skills">
-      <dt>Programming &amp; data</dt><dd>Python, pandas, R and SQL</dd>
-      <dt>Applied machine learning</dt><dd>Feature engineering, model benchmarking and validation, scikit-learn, and prior experience with PyTorch</dd>
-      <dt>Workflow engineering</dt><dd>Linux, Git, automated testing, CI/CD, Docker, Snakemake, Nextflow, OpenStack and HPC</dd>
-      <dt>Bioinformatics</dt><dd>NGS analysis, variant calling, and RNA-seq and mass-spectrometry proteomics workflows</dd>
+      <dt>Applied machine learning</dt><dd>Feature engineering, supervised learning, gradient boosting, grouped cross-validation, model evaluation and parameter tuning, scikit-learn; prior PyTorch experience</dd>
+      <dt>AI engineering</dt><dd>LLM-assisted workflows, agent role separation, automated output validation, human-in-the-loop review, provenance and cost tracking; Codex and Claude Code</dd>
+      <dt>Programming and data</dt><dd>Python, R, pandas, SQL</dd>
+      <dt>Software and workflow engineering</dt><dd>Linux, Git, automated testing, CI/CD, Docker, CWL, Snakemake, Nextflow, OpenStack, HPC</dd>
+      <dt>Bioinformatics</dt><dd>NGS analysis, CNV/SV calling, sequencing QC, DNA methylation, RNA-seq and mass-spectrometry proteomics workflows</dd>
     </dl>
   </section>
 
